@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sobre mim</title>
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Cole este contêiner do botão logo após a abertura da tag <body> -->
+<div class="theme-container">
+    <button id="botao-tema">Modo Claro</button>
+</div>
+
+<!-- Cole este script logo antes do fechamento da tag </body> -->
+<script>
+    const botao = document.getElementById('botao-tema');
+    const corpoDaPagina = document.body;
+
+    botao.addEventListener('click', () => {
+        // Alterna a classe modo-claro no body
+        corpoDaPagina.classList.toggle('modo-claro');
+
+        // Altera o texto do botão de acordo com o modo ativo
+        if (corpoDaPagina.classList.contains('modo-claro')) {
+            botao.textContent = 'Modo Escuro';
+        } else {
+            botao.textContent = 'Modo Claro';
+        }
+    });
+</script>
+
+
+    <header>Olá eu sou o adryano imperador</header>
+    <p class="subtitulo">Estudante SENAI, de desenvolvimento de sistemas</p>
+
+    <main>
+        <section>
+            <h1>sobre eu</h1>
+            <p>Esse é o meu site criado em html e css! estou aprendendo a estruturar paginas web e deixalas mais bonitas com um toque de simplicidade</p>
+        </section>
+
+        <section>
+            <h1>O que estou aprendendo</h1>
+            <ul>
+                <li>logica de programação</li>
+                <li>arquitetura de redes e IoT</li>
+                <li>levantamentos de requisitos</li>
+                <li>sistemas operacionais</li>
+            </ul>
+        </section>
+        <section>
+            <h1>Sobre senai </h1>
+            <p>Estudar no SENAI é estar em constante evolução. A experiência tem transformado linhas de código teóricas em soluções reais e funcionais. Cada projeto é uma oportunidade de dominar novas ferramentas e consolidar os pilares necessários para me tornar um desenvolvedor de destaque no ecossistema de tecnologia. </p>
+        </section>
+    </main>
+
+</body>
+
+
+</html>

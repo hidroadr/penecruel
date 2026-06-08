@@ -1,0 +1,246 @@
+/* 1. VARIÁVEIS DE DESIGN E ANIMAÇÕES */
+:root {
+    /* Modo Escuro Padrão (Pornhub Style) */
+    --bg-gradient-1: #111111;
+    --bg-gradient-2: #1a1a1a;
+    --bg-gradient-3: #0b0b0b;
+    --glass-bg: rgba(0, 0, 0, 0.75);
+    --glass-border: rgba(255, 153, 0, 0.15);
+    --text-glow: #ff9900;
+    --text-primary: #ffffff;
+    --text-secondary: #999999;
+    --accent: #ff9900;
+    --accent-hover: #e68a00;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Variáveis para o Modo Claro */
+body.modo-claro {
+    --bg-gradient-1: #f3f4f6;
+    --bg-gradient-2: #ffffff;
+    --bg-gradient-3: #e5e7eb;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text-glow: #e68a00;
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --accent: #ff9900;
+    --accent-hover: #e68a00;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+@keyframes gradientMovement {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. RESET E FUNDO VIVO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: linear-gradient(-45deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3), var(--bg-gradient-1));
+    background-size: 400% 400%;
+    animation: gradientMovement 15s ease infinite;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6rem 1.5rem 4rem 1.5rem; /* Espaço aumentado no topo para o botão */
+    overflow-x: hidden;
+    transition: color 0.3s ease;
+}
+
+/* CONTROLES E BOTÃO DE TEMA */
+.theme-container {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+}
+
+#botao-tema {
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    background: var(--accent);
+    color: #000000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#botao-tema:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+}
+
+#botao-tema:active {
+    transform: translateY(0);
+}
+
+/* Mudança visual no botão quando estiver no modo claro */
+body.modo-claro #botao-tema {
+    background: #1f2937;
+    color: #ffffff;
+}
+body.modo-claro #botao-tema:hover {
+    background: #111827;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 3. HEADER IMPRESSIONANTE */
+header {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-transform: capitalize;
+    filter: drop-shadow(0 2px 8px rgba(255, 153, 0, 0.15));
+}
+
+.subtitulo {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* 4. CONTAINER DE VIDRO (GLASSMORPHISM) */
+main {
+    width: 100%;
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 3rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px var(--shadow-color);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+section:hover::before {
+    transform: translateX(100%);
+}
+
+section:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: rgba(255, 153, 0, 0.4);
+    box-shadow: 0 30px 60px rgba(255, 153, 0, 0.15);
+}
+
+/* 5. TÍTULOS DE SEÇÃO E PARÁGRAFOS */
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+h1::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* 6. GRID DE HABILIDADES PREMIUM */
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 1.25rem;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+}
+
+body.modo-claro li {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+li:hover {
+    background: rgba(255, 153, 0, 0.08);
+    border-color: rgba(255, 153, 0, 0.4);
+    color: var(--accent);
+    transform: translateX(4px);
+    box-shadow: 0 0 15px rgba(255, 153, 0, 0.15);
+}
+
+li:hover::before {
+    transform: translateX(3px);
+}
